@@ -32,6 +32,7 @@ in
     enable = true;
     package = pkgs.librewolf;
     policies = myPolicies;
+    configPath = ".mozilla/firefox";
   };
 
   home.file.".librewolf/policies/policies.json".text = builtins.toJSON myPolicies;
