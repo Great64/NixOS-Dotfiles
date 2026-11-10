@@ -142,12 +142,26 @@
         "type": "github"
       }
     },
+    "private": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793247892,
+        "narHash": "sha256-w2Ur1ZJIOdlVfXbR8S3xiGiZnBDDUq1j5/WCxUCkbS4=",
+        "path": "/home/great/.config/nixos-local",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/great/.config/nixos-local",
+        "type": "path"
+      }
+    },
     "root": {
       "inputs": {
         "chaotic": "chaotic",
         "home-manager": "home-manager_2",
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
+        "private": "private",
         "torlink": "torlink"
       }
     },
