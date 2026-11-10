@@ -10,6 +10,7 @@
       ./hardware.nix
       ./waydroid.nix
       ./windows.nix
+      ./libvirt.nix
       ./tuigreet.nix
       ./attrs/gaming.nix
       ./attrs/development.nix
