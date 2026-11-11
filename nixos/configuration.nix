@@ -145,6 +145,9 @@
   services.upower.enable = false;
   services.power-profiles-daemon.enable = false;
 
+  # disable HDA codec power-save to fix pipewire 
+  boot.extraModprobeConfig = "options snd_hda_intel power_save=0";
+
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
