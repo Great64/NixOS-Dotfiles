@@ -65,6 +65,18 @@
     Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
     Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
 
+    // --- Workspace Focus ---
+    Mod+Ctrl+Down { focus-workspace-down; }
+    Mod+Ctrl+Up   { focus-workspace-up; }
+    Mod+Ctrl+J    { focus-workspace-down; }
+    Mod+Ctrl+K    { focus-workspace-up; }
+
+    // --- Move Window to Workspace ---
+    Mod+Shift+Ctrl+Down { move-column-to-workspace-down; }
+    Mod+Shift+Ctrl+Up   { move-column-to-workspace-up; }
+    Mod+Shift+Ctrl+J    { move-column-to-workspace-down; }
+    Mod+Shift+Ctrl+K    { move-column-to-workspace-up; }
+
     // --- Mouse Wheel Navigation ---
     Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
