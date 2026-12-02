@@ -18,6 +18,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    waydroid-nvidia-nix = {
+      url = "github:yigexuanmu/waydroid-nvidia-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     private = {
       url = "path:/home/great/.config/nixos-local";
       flake = false;
@@ -30,14 +35,14 @@
       specialArgs = { inherit inputs; };
 
       modules = [
-        ./nixos/configuration.nix
+        ./hosts/my-nixos/configuration.nix
         home-manager.nixosModules.home-manager
         {
           # home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.users.great = {
 	    imports = [
-              ./home/home.nix
+              ./hosts/my-nixos/home.nix
             ];
           };
           home-manager.extraSpecialArgs = { inherit inputs; };
@@ -48,7 +53,7 @@
     nixosConfigurations.excalibur = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [
-        ./nixos/hosts/excalibur/configuration.nix
+        ./hosts/excalibur/configuration.nix
       ];
     };
   };
