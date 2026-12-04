@@ -10,21 +10,6 @@ in
     niri
     xwayland-satellite
     awww
-    swayidle
-    (writeShellApplication {
-      name = "mic-toggle";
-      runtimeInputs = with pkgs; [ wireplumber pipewire gnugrep coreutils ];
-      text = ''
-        id=$(wpctl status | grep 'Mic1__source ' | grep -oE '[0-9]+' | head -1 || true)
-        if [ -z "$id" ]; then exit 1; fi
-        wpctl set-mute "$id" toggle
-        if wpctl get-volume "$id" | grep -q MUTED; then
-          pw-play /run/current-system/sw/share/sounds/freedesktop/stereo/dialog-error.oga &
-        else
-          pw-play /run/current-system/sw/share/sounds/freedesktop/stereo/message.oga &
-        fi
-      '';
-    })
   ] ++ lib.optional (!config.programs.noctalia.enable) pkgs.waybar;
 
   xdg.configFile."niri/config.kdl" = {
@@ -109,40 +94,13 @@ in
       Description = "Xwayland outside Wayland";
       BindsTo = [ "graphical-session.target" ];
       After = [ "graphical-session.target" ];
+      ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri"; # umbriel has native xwayland
     };
     Service = {
       Type = "notify";
       NotifyAccess = "all";
       ExecStart = "${pkgs.xwayland-satellite}/bin/xwayland-satellite";
       StandardOutput = "journal";
-      Restart = "on-failure";
-    };
-    Install.WantedBy = [ "graphical-session.target" ];
-  };
-
-  # Polkit authentication agent
-  systemd.user.services.polkit-gnome = {
-    Unit = {
-      Description = "Polkit authentication agent";
-      PartOf = [ "graphical-session.target" ];
-      After = [ "graphical-session.target" ];
-    };
-    Service = {
-      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-      Restart = "on-failure";
-    };
-    Install.WantedBy = [ "graphical-session.target" ];
-  };
-
-  # Screen sleep after 10 min idle
-  systemd.user.services.swayidle = {
-    Unit = {
-      Description = "Idle manager for niri";
-      PartOf = [ "graphical-session.target" ];
-      After = [ "graphical-session.target" ];
-    };
-    Service = {
-      ExecStart = ''${pkgs.swayidle}/bin/swayidle -w timeout 600 "${pkgs.niri}/bin/niri msg action power-off-monitors" resume "${pkgs.niri}/bin/niri msg action power-on-monitors"'';
       Restart = "on-failure";
     };
     Install.WantedBy = [ "graphical-session.target" ];
