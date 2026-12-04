@@ -8,7 +8,7 @@
     shellAliases = {
       ll = "lsd -l";
       v = "nvim";
-      lazyvim = "NVIM_APPNAME=nvim-lazyvim ${pkgs.neovim-unwrapped}/bin/nvim";
+      lazyvim = "PATH=${pkgs.tree-sitter}/bin:\$PATH NVIM_APPNAME=nvim-lazyvim ${pkgs.neovim-unwrapped}/bin/nvim";
       lg = "lazygit";
       edit = "sudo -e";
       update = "cd ~/my-nixos && sudo nixos-rebuild switch --flake .#my-nixos --impure --no-reexec";
