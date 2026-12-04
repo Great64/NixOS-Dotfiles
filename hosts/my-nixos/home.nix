@@ -7,7 +7,10 @@
   };
 
   imports = [
+    inputs.umbriel.homeModules.default
+    ../../modules/home/session.nix
     ../../modules/home/niri/niri.nix
+    ../../modules/home/umbriel/umbriel.nix
     ../../modules/home/shell/kitty
     ../../modules/home/shell/alacritty
     ../../modules/home/shell/tmux.nix
@@ -17,6 +20,8 @@
     ../../modules/home/shell/rofi.nix
     ../../modules/home/shell/editors
     ../../packages/audio-switch.nix
+    ../../packages/mic-toggle.nix
+    ../../packages/screenshot-area.nix
     ../../modules/home/shell/swaylock.nix
     ../../modules/home/shell/noctalia.nix
     ../../modules/home/shell/yazi.nix
