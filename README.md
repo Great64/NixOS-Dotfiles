@@ -4,7 +4,7 @@
 
 > My personal NixOS system files.
 
-Although NixOS is known to be easily reproducible, these files are not intended to work on other systems; please do not copy and paste these configurations as they will not work. My configuration expects files stored locally to actually build, otherwise it will fail.
+Although NixOS is known to be easily reproducible, these files are not intended to work on other systems; please do not copy and paste these configurations as they will not work. My configuration expects some files stored locally to actually build, otherwise it will fail.
 
 Coming from Arch Linux and prone to breaking things, I wanted a system I could rely on without the privacy invasions and AI features of [Microslop](https://www.pcworld.com/article/3075135/microsoft-says-stop-calling-it-microslop-or-youre-banned.html). After reading more about NixOS, I decided to switch to it for a few main reasons: it's virtually bulletproof, it's reproducible, and it's much easier to manage bloat. 
 
