@@ -32,10 +32,10 @@
       open-fullscreen true
   }
 
-  // Steam — DP-2 fullscreen
+  // Steam — DP-1 fullscreen (ultrawide)
   window-rule {
       match app-id="steam"
-      open-on-output "DP-2"
+      open-on-output "DP-1"
       open-fullscreen true
   }
 
