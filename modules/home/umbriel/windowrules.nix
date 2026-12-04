@@ -82,4 +82,17 @@
     default_output = "DP-1";
     default_fullscreen = true;
   }
+
+  # Scratchpad terminal
+  {
+    match.app_id = "^scratchpad-term$";
+    default_scratchpad = "term";
+  }
+
+  # HDR + VRR for games only
+  {
+    match.content_type = "game";
+    hdr = "auto";
+    vrr = "fullscreen";
+  }
 ]
