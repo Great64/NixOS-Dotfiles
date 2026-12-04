@@ -14,6 +14,7 @@
       ../../modules/nixos/tuigreet.nix
       ../../modules/nixos/attrs/gaming.nix
       ../../modules/nixos/attrs/development.nix
+      inputs.umbriel.nixosModules.default
       /home/great/.config/nixos-local/comfyui.nix
       /home/great/.config/nixos-local/extra.nix
     ];
@@ -38,6 +39,7 @@
 
   # Program toggles
   programs.niri.enable = true;
+  programs.umbriel.enable = true;
   programs.xwayland.enable = true; # makes X11 apps work in Wayland
 
   # Screen share portal for Wayland
@@ -98,6 +100,7 @@
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "chaotic-nyx.cachix.org-1:HfnXSw4pj95iI/n17rIDy40agHj12WfF+Gqk6SonIT8="
     ];
+    # umbriel shares noctalia's cachix cache
     # Fall back to building locally if a substituter is unreachable
     fallback = true;
     connect-timeout = 10;
