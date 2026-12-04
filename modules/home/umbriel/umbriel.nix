@@ -4,6 +4,7 @@ let
   keybinds = import ./keybinds.nix;
   windowRules = import ./windowrules.nix;
   outputs = import ./monitors.nix;
+  scratchpads = import ./scratchpads.nix;
 in
 {
   programs.umbriel = {
@@ -25,6 +26,7 @@ in
       output = outputs;
       keybinds = keybinds;
       window_rule = windowRules;
+      scratchpad = scratchpads;
     };
   };
 }

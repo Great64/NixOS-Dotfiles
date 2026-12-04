@@ -7,9 +7,15 @@
 
   # --- Application Launchers ---
   "Mod+Return" = "spawn alacritty";
-  "Mod+Space" = "spawn rofi -show combi";
+  "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
   "Mod+A" = "spawn audio-switch";
   "Mod+Ctrl+Shift+W" = "spawn winboat-desktop";
+
+  # --- Scratchpad ---
+  "Mod+Grave" = "scratchpad-toggle term";
+  "Mod+Shift+Grave" = { action = "window-move-to-scratchpad term"; repeat = false; };
+  "Mod+Ctrl+Grave" = { action = "window-restore-from-scratchpad term"; repeat = false; };
+  "Mod+Tab" = "scratchpad-focus-next term";
 
   # --- Security ---
   "Mod+Shift+Q" = "session-quit";
