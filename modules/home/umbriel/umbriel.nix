@@ -10,6 +10,9 @@ in
   programs.umbriel = {
     enable = true;
     settings = {
+      general.show_cheatsheet = false;
+      general.autostart = [ "scratchpad-init" ];
+
       layout = {
         gap = 5;
         extent_presets = [ 0.33333 0.5 0.66667 ];

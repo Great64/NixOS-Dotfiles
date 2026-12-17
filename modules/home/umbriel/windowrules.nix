@@ -83,9 +83,9 @@
     default_fullscreen = true;
   }
 
-  # Scratchpad terminal
+  # Scratchpad windows
   {
-    match.app_id = "^scratchpad-term$";
+    match.app_id = "^scratchpad-";
     default_scratchpad = "term";
   }
 

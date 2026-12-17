@@ -10,6 +10,7 @@
   "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
   "Mod+A" = "spawn audio-switch";
   "Mod+Ctrl+Shift+W" = "spawn winboat-desktop";
+  "Mod+Ctrl+Shift+E" = "spawn alacritty -e eac-boot";
 
   # --- Scratchpad ---
   "Mod+Grave" = "scratchpad-toggle term";
