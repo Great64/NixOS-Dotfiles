@@ -13,6 +13,9 @@
   services.waydroid-nvidia.enable = true;
   services.waydroid-nvidia.package = inputs.waydroid-nvidia-nix.packages.x86_64-linux.waydroid-nvidia-full;
 
+  # Venus server only for the main user, not the greeter session
+  systemd.user.services.wd-venus.unitConfig.ConditionUser = "great";
+
   # Don't start container at boot; run `systemctl start waydroid-container` on demand
   systemd.services.waydroid-container.wantedBy = lib.mkForce [];
 
