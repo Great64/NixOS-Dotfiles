@@ -78,11 +78,11 @@
     };
   };
 
-  # CalDAV calendar, local only
+  # CalDAV calendar, reachable over tailscale only
   services.radicale = {
     enable = true;
     settings = {
-      server.hosts = [ "127.0.0.1:5232" ];
+      server.hosts = [ "0.0.0.0:5232" ];
       auth = {
         type = "htpasswd";
         htpasswd_filename = "/var/lib/radicale/users";
