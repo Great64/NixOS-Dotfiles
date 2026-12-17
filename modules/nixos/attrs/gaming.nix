@@ -11,6 +11,8 @@
 
   programs.gamemode.enable = true;
   programs.gamescope.enable = true;
+  hardware.xone.enable = true; # xbox wireless dongle driver
+  hardware.xpadneo.enable = true; # xbox bluetooth driver
    
 
   # Basically I wanna keep this here without moving it to homemanager, so the tmpfile.rules is a workaround
@@ -40,5 +42,6 @@
     prismlauncher
     mangohud
     protonplus
+    epic-games-launcher
   ];
 }
