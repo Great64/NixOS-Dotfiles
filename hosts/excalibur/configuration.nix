@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware.nix
+    ./power.nix
     /home/great/.config/nixos-local/extra.nix
   ];
 
@@ -94,6 +95,7 @@
 
   environment.shellAliases = {
     update = "cd ~/my-nixos && sudo nixos-rebuild switch --flake .#excalibur --impure";
+    dash = "/home/great/claude-work/excalibur-tui/target/release/excalibur-tui";
   };
 
   users.users.great = {
