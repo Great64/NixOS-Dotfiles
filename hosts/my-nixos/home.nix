@@ -20,7 +20,9 @@
     ../../modules/home/shell/rofi.nix
     ../../modules/home/shell/editors
     ../../packages/audio-switch.nix
+    ../../packages/eac-boot.nix
     ../../packages/mic-toggle.nix
+    ../../packages/scratchpad-init.nix
     ../../packages/screenshot-area.nix
     ../../modules/home/shell/swaylock.nix
     ../../modules/home/shell/noctalia.nix
