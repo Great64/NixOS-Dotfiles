@@ -15,6 +15,7 @@
     Mod+Space { spawn "rofi" "-show" "combi"; }
     Mod+A { spawn "audio-switch"; }
     Mod+Ctrl+Shift+W { spawn "winboat-desktop"; }
+    Mod+Ctrl+Shift+E { spawn "alacritty" "-e" "eac-boot"; }
 
     // --- Security ---
     Mod+Shift+Q { quit; }
