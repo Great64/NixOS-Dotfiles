@@ -32,7 +32,10 @@
 
       waydroid() {
         if [[ $# -eq 0 ]]; then
-          sudo systemctl start waydroid-container && command waydroid session start & command waydroid show-full-ui
+          sudo systemctl start waydroid-container || return
+          command waydroid status 2>/dev/null | grep -q "Session:.*RUNNING" || { command waydroid session start & disown; }
+          until command waydroid status 2>/dev/null | grep -q "Session:.*RUNNING"; do sleep 1; done
+          command waydroid show-full-ui
         else
           command waydroid "$@"
         fi
