@@ -4,6 +4,7 @@ let
   umbrielPkg = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   idleOff = pkgs.writeShellScript "idle-dpms-off" ''
+    ${pkgs.procps}/bin/pgrep -f "reaper SteamLaunch" > /dev/null && exit 0
     if [ "$XDG_CURRENT_DESKTOP" = "niri" ]; then
       ${pkgs.niri}/bin/niri msg action power-off-monitors
     else
