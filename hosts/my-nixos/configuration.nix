@@ -15,8 +15,8 @@
       ../../modules/nixos/attrs/gaming.nix
       ../../modules/nixos/attrs/development.nix
       inputs.umbriel.nixosModules.default
-      /home/great/.config/nixos-local/comfyui.nix
-      /home/great/.config/nixos-local/extra.nix
+      "${inputs.private}/comfyui.nix"
+      "${inputs.private}/extra.nix"
     ];
 
   # Enable Flakes
@@ -37,10 +37,13 @@
     nvidiaSettings = true;
   };
 
+  hardware.bluetooth.enable = true;
+
   # Program toggles
   programs.niri.enable = true;
   programs.umbriel.enable = true;
   programs.xwayland.enable = true; # makes X11 apps work in Wayland
+  programs.nix-ld.enable = true; # runs generic binaries on the host (EAC setup)
 
   # Screen share portal for Wayland
   xdg.portal = {
@@ -78,6 +81,7 @@
     fastfetch
     proton-vpn-cli
     p7zip
+    sbctl
   ];
   
   # Bootloader
@@ -85,20 +89,17 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 0;  # hold Space during boot for menu (prev generations)
 
-  # Parallel initrd
-  boot.initrd.systemd.enable = true;
-
   # Force DP-2 to native 1440p so tuigreet renders correctly
 
   # Binary caches
   nix.settings = {
     extra-substituters = [
       "https://noctalia.cachix.org"
-      "https://chaotic-nyx.cachix.org"
+      "https://nyx-cache.chaotic.cx"
     ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      "chaotic-nyx.cachix.org-1:HfnXSw4pj95iI/n17rIDy40agHj12WfF+Gqk6SonIT8="
+      "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
     ];
     # umbriel shares noctalia's cachix cache
     # Fall back to building locally if a substituter is unreachable
